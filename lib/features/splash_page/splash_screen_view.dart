@@ -9,10 +9,12 @@ class SplashScreenView extends GetView<SplashScreenController> {
   Widget build(BuildContext context) {
     // TODO: implement build
     return Scaffold(
+      backgroundColor: Colors.white,
       body: Center(
         child: Container(
           height: 200,
           child: Column(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Center(
                 child: Text(
@@ -26,7 +28,7 @@ class SplashScreenView extends GetView<SplashScreenController> {
               ),
         LoadingAnimationWidget.inkDrop(
         color: Colors.orangeAccent,
-        size: 200,)
+        size: 80,)
             ],
           ),
         ),

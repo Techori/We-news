@@ -13,7 +13,7 @@ class SplashScreenController extends GetxController{
 
   void navigate()async
   {
-    Future.delayed(Duration(seconds: 2));
+    await Future.delayed(Duration(seconds: 3,microseconds: 500));
     Get.offNamed(RoutesConstant.loginPage);
   }
 }
