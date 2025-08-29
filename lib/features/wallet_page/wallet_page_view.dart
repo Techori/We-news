@@ -2,6 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:parichay/features/wallet_page/wallet_page_controller.dart';
+import 'package:parichay/navigation/routes_constant.dart';
+
+import '../../core/global.dart' as glb;
+import '../../models/transaction.dart';
 
 class WalletPageView extends GetView<WalletPageController> {
   @override
@@ -82,12 +86,14 @@ class WalletPageView extends GetView<WalletPageController> {
                   ),
                 ),
                 const SizedBox(height: 4),
-                Text(
-                  "₹25,000",
-                  style: GoogleFonts.lato(
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 36,
+                Obx(
+                  ()=> Text(
+                    "₹${controller.walletBalance.value}",
+                    style: GoogleFonts.lato(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 36,
+                    ),
                   ),
                 ),
               ],
@@ -283,7 +289,7 @@ class WalletPageView extends GetView<WalletPageController> {
         children: [
           Expanded(
             child: ElevatedButton(
-              onPressed: () {},
+              onPressed: () {controller.addMoney();},
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xff5A61F8),
                 padding: const EdgeInsets.symmetric(vertical: 16),
@@ -318,24 +324,33 @@ class WalletPageView extends GetView<WalletPageController> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceAround,
       children: [
-       Column(
-         children: [
-          Icon(Icons.home,color: Colors.grey,) ,Text("Home",style: GoogleFonts.lato(color: Colors.grey,fontSize: 12),),
-         ],
-       ),
-       Column(
-         children: [
-           Icon(Icons.account_balance_wallet,color: Colors.blue), Text("Wallet",style: GoogleFonts.lato(color: Colors.blue,fontSize: 12)),
-         ],
-       ),Column(
-         children: [
-           Icon(Icons.bar_chart,color: Colors.grey,), Text("Earnings",style: GoogleFonts.lato(color: Colors.grey,fontSize: 12)),
-         ],
-       ),Column(
-         children: [
-           Icon(Icons.settings,color: Colors.grey,), Text("Settings",style: GoogleFonts.lato(color: Colors.grey,fontSize: 12)),
-         ],
-       ),
+        InkWell(
+          onTap: (){Get.offNamed(RoutesConstant.homePage);},
+          child: Column(
+            children: [
+              Icon(Icons.home,color: Colors.grey,) ,Text("Home",style: GoogleFonts.lato(color: Colors.grey,fontSize: 12),),
+            ],
+          ),
+        ),
+        Column(
+          children: [
+            Icon(Icons.account_balance_wallet,color: Colors.blue), Text("Wallet",style: GoogleFonts.lato(color: Colors.blue,fontSize: 12)),
+          ],
+        ),InkWell(
+          onTap: (){Get.offNamed(RoutesConstant.earningsPage);},
+          child: Column(
+            children: [
+              Icon(Icons.bar_chart,color: Colors.grey,), Text("Earnings",style: GoogleFonts.lato(color: Colors.grey,fontSize: 12)),
+            ],
+          ),
+        ),InkWell(
+          onTap: (){Get.offNamed(RoutesConstant.settingPage);},
+          child: Column(
+            children: [
+              Icon(Icons.settings,color: Colors.grey,), Text("Settings",style: GoogleFonts.lato(color: Colors.grey,fontSize: 12)),
+            ],
+          ),
+        ),
 
       ],
     );

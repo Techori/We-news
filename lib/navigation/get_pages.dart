@@ -1,4 +1,8 @@
 import 'package:get/get.dart';
+import 'package:parichay/features/articles_page/articles_page_bindings.dart';
+import 'package:parichay/features/articles_page/articles_page_view.dart';
+import 'package:parichay/features/article_page/article_page_bindings.dart';
+import 'package:parichay/features/article_page/article_page_view.dart';
 import 'package:parichay/features/earnings_page/earning_page_bindings.dart';
 import 'package:parichay/features/earnings_page/earning_page_view.dart';
 import 'package:parichay/features/home_page/home_page_bindings.dart';
@@ -37,21 +41,35 @@ List<GetPage> getPages = [
     name: RoutesConstant.signUpPage,
     page: () => SignUpPageView(),
     binding: SignUpPageBindings(),
-  ),GetPage(
+  ),
+  GetPage(
     name: RoutesConstant.walletPage,
     page: () => WalletPageView(),
     binding: WalletPageBindings(),
-  ),GetPage(
+  ),
+  GetPage(
     name: RoutesConstant.withdrawalPage,
     page: () => WithdrawalPageView(),
     binding: WithdrawalPageBindings(),
-  ),GetPage(
+  ),
+  GetPage(
     name: RoutesConstant.settingPage,
     page: () => SettingPageView(),
     binding: SettingPageBindings(),
-  ),GetPage(
+  ),
+  GetPage(
     name: RoutesConstant.earningsPage,
     page: () => EarningPageView(),
     binding: EarningPageBindings(),
+  ),
+  GetPage(
+    name: RoutesConstant.articlesPage,
+    page: () => ArticlesPageView(),
+    binding: ArticlesPageBindings(),
+  ),
+  GetPage(
+    name: RoutesConstant.articlePage,
+    page: () => ArticlePageView(),
+    binding: ArticlePageBindings(),
   ),
 ];

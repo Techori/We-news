@@ -27,7 +27,6 @@ class LoginPageView extends GetView<LoginPageController> {
               keyboardType: TextInputType.number,
               controller: controller.phoneController,
               decoration: InputDecoration(
-
                 counterText: "",
                 enabledBorder: OutlineInputBorder(
                   borderSide: BorderSide(color: Colors.grey.shade300),
@@ -46,7 +45,7 @@ class LoginPageView extends GetView<LoginPageController> {
                     ),
                   ),
                 ),
-                border:  OutlineInputBorder(
+                border: OutlineInputBorder(
                   borderSide: BorderSide(color: Colors.grey.shade300),
                   borderRadius: BorderRadius.all(Radius.circular(12)),
                 ),
@@ -88,9 +87,9 @@ class LoginPageView extends GetView<LoginPageController> {
                     ),
                   ),
                   border: OutlineInputBorder(
-                borderSide: BorderSide(color: Colors.grey.shade300),
-                borderRadius: BorderRadius.all(Radius.circular(12)),
-              ),
+                    borderSide: BorderSide(color: Colors.grey.shade300),
+                    borderRadius: BorderRadius.all(Radius.circular(12)),
+                  ),
                 ),
               ),
             ),
@@ -102,7 +101,7 @@ class LoginPageView extends GetView<LoginPageController> {
               Padding(
                 padding: EdgeInsets.only(right: 40),
                 child: InkWell(
-                  onTap:() {
+                  onTap: () {
                     controller.forgotPassword();
                   },
                   child: Text(
@@ -127,12 +126,13 @@ class LoginPageView extends GetView<LoginPageController> {
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.indigo,
-
                         shape: ContinuousRectangleBorder(
                           borderRadius: BorderRadius.circular(16),
                         ),
                       ),
-                      onPressed: () {controller.login();},
+                      onPressed: () {
+                        controller.login();
+                      },
                       child: Text(
                         "LOGIN",
                         style: TextStyle(
@@ -157,13 +157,15 @@ class LoginPageView extends GetView<LoginPageController> {
                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
               ),
               InkWell(
-                onTap: (){controller.navigateToSignUp();},
+                onTap: () {
+                  controller.navigateToSignUp();
+                },
                 child: Text(
                   "Sign up",
                   style: TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
-                    color: Colors.indigo
+                    color: Colors.indigo,
                   ),
                 ),
               ),

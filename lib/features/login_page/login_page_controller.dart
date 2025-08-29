@@ -14,7 +14,8 @@ void toggle()
 
 void login()
 {
-  Get.offAllNamed(RoutesConstant.walletPage);
+
+  Get.offAllNamed(RoutesConstant.homePage);
 }
 
 void forgotPassword()
